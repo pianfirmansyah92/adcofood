@@ -149,7 +149,7 @@
         <div class="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-2 grid-cols-1 gap-6 product-grid">
           <!-- Repeat product card (sample) -->
           <article class="product">
-            <div class="cover"><img src="images/img-product.png" alt="Product 1" /></div>
+            <div class="cover"><img src="images/img-product-default.png" alt="Product 1" /></div>
             <div class="inner">
               <h3 class="text-xl font-bold text-[#363636] px-4 mb-2">Tepung Roti Maissy</h3>
               <p class="muted px-4">Tepung roti premium dengan kualitas stabil, cocok untuk kebutuhan industri makanan.</p>
@@ -320,6 +320,20 @@
           </article>
 
         </div>
+
+        <!-- Pagination -->
+        <nav class="pagination mt-8 flex flex-col sm:flex-row items-center justify-center gap-3" aria-label="Pagination">
+          <a href="#" class="page px-4 py-2 rounded-md border border-gray-200 text-sm text-gray-700 bg-white hover:bg-gray-50 opacity-50 pointer-events-none" aria-disabled="true">‹ Sebelumnya</a>
+          <div class="pages inline-flex items-center gap-2">
+            <a href="#" class="page px-4 py-2 rounded-md border border-gray-200 text-sm text-gray-700 bg-[#216726] text-white">1</a>
+            <a href="#" class="page px-4 py-2 rounded-md border border-gray-200 text-sm text-gray-700 bg-white hover:bg-gray-50">2</a>
+            <a href="#" class="page px-4 py-2 rounded-md border border-gray-200 text-sm text-gray-700 bg-white hover:bg-gray-50">3</a>
+            <span class="px-3 text-gray-500">…</span>
+            <a href="#" class="page px-4 py-2 rounded-md border border-gray-200 text-sm text-gray-700 bg-white hover:bg-gray-50">10</a>
+          </div>
+          <a href="#" class="page px-4 py-2 rounded-md border border-gray-200 text-sm text-gray-700 bg-white hover:bg-gray-50">Berikutnya ›</a>
+        </nav>
+
       </section>
     </div>
 
