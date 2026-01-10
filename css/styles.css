@@ -246,14 +246,22 @@ p{margin-bottom:1rem;line-height:1.6;}
 .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:90}
 .modal.hidden{display:none}
 .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.5)}
-.modal-content{position:relative;background:#fff;border-radius:12px;max-width:720px;width:94%;padding:1.5rem;z-index:95;box-shadow:0 10px 30px rgba(0,0,0,0.12)}
+.modal-content{position:relative;background:#fff;border-radius:12px;max-width:500px;width:95%;padding:1.5rem;z-index:95;box-shadow:0 10px 30px rgba(0,0,0,0.12)}
 .modal-close{position:absolute;right:12px;top:12px;background:transparent;border:0;font-size:1.25rem;cursor:pointer}
 
 /* Simple utility overrides to match existing button styles */
 .btn.primary{background:#308136;color:#fff;padding:.75rem 1rem;border-radius:8px}
 .btn.outline{border:1px solid #308136;background:transparent;color:#308136;padding:.6rem 1rem;border-radius:8px}
 
-@media (max-width: 1023px){
+@media (min-width: 768px){
+  .modal-content{max-width:700px;padding:2rem}
+}
+
+@media (min-width: 1024px){
+  .modal-content{max-width:900px;padding:2rem}
+}
+
+@media (max-width: 767px){
   .modal-content{padding:1rem}
 }
 
@@ -309,3 +317,21 @@ p{margin-bottom:1rem;line-height:1.6;}
 .load-more.loading .spinner{opacity:1;transform:scale(1);animation:spin .9s linear infinite}
 
 @keyframes spin{from{transform:scale(1) rotate(0deg)}to{transform:scale(1) rotate(360deg)}}
+
+/* Gallery: main image transition and thumbnail active state */
+.main-image{transition:opacity .22s ease-in-out}
+.thumb-btn{transition:transform .12s ease,border-color .12s ease}
+.thumb-btn:focus{outline:none;box-shadow:0 0 0 3px rgba(48,129,54,0.15)}
+.thumb-btn.active{transform:scale(1.02);border-color:#308136}
+
+/* Variant select: hide native arrow, show custom SVG, readable options */
+.opt-select{color:#525252 !important; height: 52px; background-color:#fff !important; appearance:none; -webkit-appearance:none; -moz-appearance:none; background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8"><path fill="%23333" d="M1 1l5 5 5-5"/></svg>'); background-repeat:no-repeat; background-position:right 1.2rem center; background-size:18px; padding-right:3.5rem !important; cursor:pointer}
+.opt-select option{color:#525252; background:#fff}
+.opt-select:focus{outline:2px solid #308136;}
+
+/* Accordion: custom styling with plus/minus icons and color change when open */
+details{list-style:none}
+details summary{list-style:none; display:flex; align-items:center; justify-content:space-between; cursor:pointer; user-select:none; color:#525252; transition:color .2s}
+details summary::after{content:'+'; display:inline-block; width:1.5rem; height:1.5rem; margin-left:0.75rem; text-align:center; line-height:1.5rem; font-weight:700; font-size:1.125rem; color:#525252; transition:transform .2s; flex-shrink:0}
+details[open] summary{color:#308136; font-weight:600}
+details[open] summary::after{content:'−'; transform:rotate(0); color:#308136}
