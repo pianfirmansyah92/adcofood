@@ -298,3 +298,14 @@ p{margin-bottom:1rem;line-height:1.6;}
 .testimoni .font-semibold{font-size:1rem;color:#1a1a1a;}
 .testimoni .text-xs{font-size:0.8rem;color:#525252;}
 .testimoni .muted{font-size:0.95rem;color:#434343;}
+
+/* Load-more button + spinner */
+.load-more-wrap{display:flex;justify-content:center}
+.load-more{display:inline-flex;align-items:center;gap:.75rem;padding:.7rem 1.25rem;border-radius:9999px;background:#308136;color:#fff;border:0;cursor:pointer;font-weight:700;position:relative;overflow:hidden;transition:transform .12s ease,box-shadow .12s}
+.load-more:active{transform:translateY(1px)}
+.load-more .spinner{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,0.25);border-top-color:#fff;transform:scale(.8);opacity:0;transition:opacity .18s,transform .18s}
+.load-more.loading{pointer-events:none;filter:brightness(.95);box-shadow:0 8px 20px rgba(33,103,38,0.12)}
+.load-more.loading .label{opacity:.7}
+.load-more.loading .spinner{opacity:1;transform:scale(1);animation:spin .9s linear infinite}
+
+@keyframes spin{from{transform:scale(1) rotate(0deg)}to{transform:scale(1) rotate(360deg)}}
